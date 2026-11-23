@@ -1,0 +1,6 @@
+{
+  "name": "MESIN.KU — Asisten Cerdas Pengguna Mesin Industri",
+  "description": "Sistem pemantauan kondisi mesin pabrik, panduan pengoperasian bertahap, pencegahan gangguan, dan pusat pembelajaran otomatisasi untuk pemula.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
