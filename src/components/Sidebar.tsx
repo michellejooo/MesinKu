@@ -1,4 +1,5 @@
 import React from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { 
   Home, 
   Info,
@@ -62,16 +63,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Mobile Backdrop */}
-      {isOpenMobile && (
-        <div 
-          onClick={onCloseMobile}
-          className="fixed inset-0 bg-slate-900/60 z-40 md:hidden backdrop-blur-xs transition-opacity"
-        />
-      )}
+      <AnimatePresence>
+        {isOpenMobile && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={onCloseMobile}
+            className="fixed inset-0 bg-slate-900/60 z-40 md:hidden backdrop-blur-xs"
+          />
+        )}
+      </AnimatePresence>
 
       {/* Sidebar Container */}
       <aside className={`
-        fixed top-0 bottom-0 left-0 z-50 w-64 bg-slate-900 text-white flex flex-col justify-between border-r border-slate-800 transition-transform duration-200 ease-in-out
+        fixed top-0 bottom-0 left-0 z-50 w-64 bg-slate-900 text-white flex flex-col justify-between border-r border-slate-800 transition-transform duration-200 ease-out
         ${isOpenMobile ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
         {/* Brand Header */}
@@ -97,19 +104,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {navItems.map((item) => {
             const isActive = activeView === item.id;
             return (
-              <button
+              <motion.button
                 key={item.id}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   onSelectView(item.id);
                   onCloseMobile();
                 }}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                className={`relative w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-orange-600 text-white shadow-sm shadow-orange-600/30 font-semibold'
+                    ? 'text-white font-semibold'
                     : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                {isActive && (
+                  <motion.span
+                    layoutId="sidebarActivePill"
+                    transition={{ type: 'spring', stiffness: 440, damping: 34 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-orange-600 shadow-sm shadow-orange-600/30"
+                  />
+                )}
+
+                <div className="relative z-10 flex items-center gap-3">
                   <span className={isActive ? 'text-white' : 'text-slate-400'}>
                     {item.icon}
                   </span>
@@ -117,13 +134,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </div>
 
                 {item.badge !== undefined && (
-                  <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                  <span className={`relative z-10 text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
                     isActive ? 'bg-orange-800 text-white' : 'bg-rose-500/80 text-white'
                   }`}>
                     {item.badge}
                   </span>
                 )}
-              </button>
+              </motion.button>
             );
           })}
         </div>

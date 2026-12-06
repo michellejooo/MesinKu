@@ -32,7 +32,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
           </div>
 
           <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
-            Tentang MESIN<span className="text-orange-500">.KU</span>
+            Tentang <span className="text-orange-500">MESIN.KU</span>
           </h1>
           <p className="mt-2 text-sm md:text-base text-orange-300 font-semibold">
             “Asisten Cerdas Pengguna Mesin Industri”

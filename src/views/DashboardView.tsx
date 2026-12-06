@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Machine, MachineAlert } from '../types';
 import { StatusBadge } from '../components/StatusBadge';
 import { TelemetryChart } from '../components/TelemetryChart';
@@ -56,20 +57,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <button
+          <motion.button
+            whileTap={{ scale: 0.96 }}
             onClick={() => onNavigate('operation')}
             className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 bg-orange-600 hover:bg-orange-500 text-white text-xs md:text-sm font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
           >
             <HelpCircle className="w-4 h-4 shrink-0" />
             <span>Panduan Pakai (SOP)</span>
-          </button>
-          <button
+          </motion.button>
+          <motion.button
+            whileTap={{ scale: 0.96 }}
             onClick={() => onNavigate('about')}
             className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs md:text-sm font-semibold rounded-xl transition-colors cursor-pointer"
           >
             <BookOpen className="w-4 h-4 text-slate-500 shrink-0" />
             <span>Tentang Website</span>
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -133,10 +136,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {machines.map((machine) => (
-            <div
+          {machines.map((machine, idx) => (
+            <motion.div
               key={machine.id}
-              className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:border-orange-400 hover:shadow-md transition-all flex flex-col justify-between"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -3 }}
+              className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:border-orange-400 hover:shadow-md transition-colors flex flex-col justify-between"
             >
               {/* Photo & Badges */}
               <div className="relative h-36 bg-slate-100 overflow-hidden">
@@ -190,7 +197,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 </div>
 
                 <div className="mt-3 pt-2.5 border-t border-slate-100">
-                  <button
+                  <motion.button
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => {
                       onSelectMachine(machine.id);
                       onNavigate('detail');
@@ -199,10 +207,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   >
                     <span>Cek Komponen Mesin</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
+                  </motion.button>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

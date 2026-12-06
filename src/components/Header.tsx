@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Menu, LifeBuoy, Bell, AlertTriangle, AlertOctagon, CheckCircle2, ArrowRight, X } from 'lucide-react';
 import { MachineAlert } from '../types';
 
@@ -68,9 +69,10 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         {/* Lonceng Notifikasi Kendala Mesin */}
         <div className="relative" ref={dropdownRef}>
-          <button
+          <motion.button
+            whileTap={{ scale: 0.92 }}
             onClick={() => setIsOpenNotification(!isOpenNotification)}
-            className={`relative p-2 rounded-xl transition-all cursor-pointer ${
+            className={`relative p-2 rounded-xl transition-colors cursor-pointer ${
               isOpenNotification
                 ? 'bg-orange-100 text-orange-700'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -86,18 +88,29 @@ export const Header: React.FC<HeaderProps> = ({
                 {activeAlerts.length}
               </span>
             )}
-          </button>
+          </motion.button>
 
           {/* Interactive Notification Popover (Full fit on mobile, dropdown on desktop) */}
-          {isOpenNotification && (
-            <>
-              {/* Mobile backdrop */}
-              <div
-                className="fixed inset-0 bg-slate-900/50 z-40 md:hidden backdrop-blur-xs"
-                onClick={() => setIsOpenNotification(false)}
-              />
+          <AnimatePresence>
+            {isOpenNotification && (
+              <>
+                {/* Mobile backdrop */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.15 }}
+                  className="fixed inset-0 bg-slate-900/50 z-40 md:hidden backdrop-blur-xs"
+                  onClick={() => setIsOpenNotification(false)}
+                />
 
-              <div className="fixed inset-x-3 top-16 md:absolute md:inset-auto md:right-0 md:top-full md:mt-2 w-auto md:w-96 max-w-full md:max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden z-50 animate-fadeIn text-xs flex flex-col max-h-[80vh]">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96, y: -6 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -4 }}
+                  transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                  className="fixed inset-x-3 top-16 md:absolute md:inset-auto md:right-0 md:top-full md:mt-2 w-auto md:w-96 max-w-full md:max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden z-50 text-xs flex flex-col max-h-[80vh] origin-top-right"
+                >
                 {/* Popover Header */}
                 <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
                   <div className="flex items-center gap-2">
@@ -202,20 +215,22 @@ export const Header: React.FC<HeaderProps> = ({
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
-              </div>
+              </motion.div>
             </>
-          )}
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Primary Help Button (Clean and responsive) */}
-        <button
+        <motion.button
+          whileTap={{ scale: 0.95 }}
           onClick={onNavigateHelp}
-          className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 text-xs sm:text-xs md:text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 active:bg-orange-800 rounded-lg shadow-sm shadow-orange-500/20 transition-all whitespace-nowrap cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 text-xs sm:text-xs md:text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 active:bg-orange-800 rounded-lg shadow-sm shadow-orange-500/20 transition-colors whitespace-nowrap cursor-pointer shrink-0"
         >
           <LifeBuoy className="w-4 h-4 shrink-0" />
           <span className="hidden sm:inline">Bantuan Teknisi</span>
           <span className="sm:hidden">Bantuan</span>
-        </button>
+        </motion.button>
       </div>
     </header>
   );

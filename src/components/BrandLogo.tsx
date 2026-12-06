@@ -73,14 +73,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       {showText && (
         <div className="flex flex-col">
           <div className="flex items-center gap-1.5">
-            <span className="font-extrabold tracking-tight text-slate-900 text-lg leading-tight">
-              MESIN<span className="text-orange-600">.KU</span>
+            <span className="font-extrabold tracking-tight text-orange-500 text-lg leading-tight">
+              MESIN.KU
             </span>
-            <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.2 bg-orange-100 text-orange-800 rounded">
+            <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 bg-orange-500/20 text-orange-300 border border-orange-500/30 rounded">
               Pabrik Cerdas
             </span>
           </div>
-          <span className="text-[11px] text-slate-700 leading-none mt-0.5">
+          <span className="text-[11px] text-slate-300 leading-none mt-1">
             Asisten Pengguna Mesin Industri
           </span>
         </div>

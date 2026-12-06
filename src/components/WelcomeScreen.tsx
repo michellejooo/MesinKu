@@ -115,9 +115,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onStart }) => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.5 }}
-          className="text-4xl md:text-6xl font-extrabold tracking-tight text-white"
+          className="text-4xl md:text-6xl font-extrabold tracking-tight text-orange-500"
         >
-          MESIN<span className="text-orange-500">.KU</span>
+          MESIN.KU
         </motion.h1>
 
         {/* Subtitle */}

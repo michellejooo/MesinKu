@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { User } from 'firebase/auth';
+import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { Header } from './components/Header';
 import { Sidebar, NavView } from './components/Sidebar';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { DashboardView } from './views/DashboardView';
 import { AboutView } from './views/AboutView';
 import { MonitoringView } from './views/MonitoringView';
@@ -133,35 +135,46 @@ export default function App() {
     drive: 'Dokumen & Google Drive'
   };
 
-  // If on welcome screen, render welcome opening animation
-  if (showWelcome) {
-    return (
-      <WelcomeScreen 
-        onStart={() => {
-          setShowWelcome(false);
-          setCurrentView('home');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }} 
-      />
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col md:flex-row antialiased overflow-x-hidden">
-      {/* Sidebar Navigation */}
-      <Sidebar
-        activeView={currentView}
-        onSelectView={(view) => {
-          setCurrentView(view);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        isOpenMobile={isMobileMenuOpen}
-        onCloseMobile={() => setIsMobileMenuOpen(false)}
-        alertCount={alerts.filter(a => a.status === 'Aktif').length}
-      />
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence mode="wait">
+        {showWelcome ? (
+          <motion.div
+            key="welcome-screen"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, scale: 1.02 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <WelcomeScreen
+              onStart={() => {
+                setShowWelcome(false);
+                setCurrentView('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="main-workspace"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="min-h-screen bg-slate-50 text-slate-900 flex flex-col md:flex-row antialiased overflow-x-hidden"
+          >
+            {/* Sidebar Navigation */}
+            <Sidebar
+              activeView={currentView}
+              onSelectView={(view) => {
+                setCurrentView(view);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              isOpenMobile={isMobileMenuOpen}
+              onCloseMobile={() => setIsMobileMenuOpen(false)}
+              alertCount={alerts.filter(a => a.status === 'Aktif').length}
+            />
 
       {/* Main Workspace Frame */}
-      <div className="flex-1 flex flex-col min-w-0 md:pl-64">
+      <div className="flex-1 flex flex-col min-w-0 md:pl-64 pb-16 md:pb-0">
         {/* Top Header */}
         <Header
           currentViewTitle={viewTitles[currentView]}
@@ -184,7 +197,15 @@ export default function App() {
 
         {/* View Viewport */}
         <main className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
-          {currentView === 'home' && (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentView}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {currentView === 'home' && (
             <DashboardView
               machines={machines}
               alerts={alerts}
@@ -284,6 +305,8 @@ export default function App() {
               alerts={alerts}
             />
           )}
+            </motion.div>
+          </AnimatePresence>
         </main>
 
         {/* Clean Footer */}
@@ -299,6 +322,20 @@ export default function App() {
           </div>
         </footer>
       </div>
-    </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <MobileBottomNav
+        activeView={currentView}
+        onSelectView={(view) => {
+          setCurrentView(view);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onOpenMenu={() => setIsMobileMenuOpen(true)}
+        alertCount={alerts.filter(a => a.status === 'Aktif').length}
+      />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
   );
 }
